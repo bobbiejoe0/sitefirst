@@ -1,0 +1,61 @@
+Inspiration
+
+Where I live in Nigeria, and in towns everywhere, the best local businesses are often invisible online. A dentist with 60 five star reviews has only a Google Maps pin, or a website from 2016 that is not secure, does not work on phones and cannot take a booking. AI assistants like ChatGPT are becoming the new search, and these businesses give them nothing to read. The owners are busy running the business, and agencies are too slow and expensive for them.
+
+What it does
+
+SiteFirst does the work of a small web agency, every day, by itself:
+1. Find: searches Google Places for local businesses by niche and city, with rating and review filters.
+2. Audit: checks each website like a customer and an AI assistant would: HTTPS, mobile layout, tap to call, online booking, search description, LocalBusiness structured data, outdated content.
+3. Build: writes a one page website from the business's own facts and reviews. An LLM writes the copy, but only from real facts, never invented prices or claims. Every site gets JSON-LD business data and an llms.txt file so Google and AI assistants can read it.
+4. Publish: deploys each site as a private preview on Cloudflare Pages.
+5. Reach out: writes a short personal email: what we noticed, how the new site fixes it, the link and a fair local price. Every email has an opt out.
+6. Follow up: reads replies with an LLM, flags interested owners, offers meeting times, and never emails someone again after they say no.
+
+The developer sees every site and email on a phone dashboard and can stop any of them.
+
+The demo
+
+Bright Smile Dental Clinic, Akure is a fictional business made for this demo, so no real business is exposed. Its old website (sitefirst-ai.pages.dev/demo/before/) was checked by the real SiteFirst audit engine, which scored it 34/100 and found: no business data Google or ChatGPT can read, not set up for phones, too little text for AI assistants to quote, no search description, and calls that wait until the next working day. The real SiteFirst builder then wrote the new website (sitefirst-ai.pages.dev/demo/after/), including its llms.txt.
+
+Results so far
+
+SiteFirst has run in production every day since 24 December 2026: 1,243 businesses checked, 73 websites built, in the UK, New Zealand and Nigeria, with 17 owners emailed so far.
+
+How I built it
+
+Python pipeline on a small DigitalOcean server, run by systemd timers. PostgreSQL (Supabase) for state. Google Places API for discovery. Groq LLMs for writing copy and reading replies. Cloudflare Pages for hosting every preview. An HTTPS email relay on Vercel, because the server blocks SMTP ports. Companies House API to check UK businesses are registered. A phone dashboard on Cloudflare Pages.
+
+Challenges
+
+The daily run was getting killed: some websites drip bytes slowly or send huge pages, and request timeouts only apply per read, so one bad site could hang the run for an hour or run the server out of memory. I wrote a safe fetch layer with a total time limit and a 2 MB size cap, added a per business time limit, and capped memory, so one bad website can never stop the run.
+
+Writing copy that sounds human but never invents anything: the model only gets the business's real facts and review quotes, is told never to add prices or claims, and its text is cleaned before it is used.
+
+Email law differs by country: opt out in every email, UK emails only to registered companies, and no US emails without a postal address.
+
+Accomplishments
+
+It runs on its own every day, in three countries, on a 512 MB server, and the sites it builds look like an agency made them.
+
+What I learned
+
+The hard part of an AI agent is not the AI. It is the boring engineering around it: time limits, retries, logs, facts-only prompts, and a person who can stop anything.
+
+What's next
+
+WhatsApp outreach for markets that live on it, more languages and countries, and a self serve flow where owners claim and edit their own site.
+
+Disclosure: the demo video uses an AI text to speech voice (Microsoft Edge TTS) reading my script. The demo business is fictional. Third party tools used are listed under Built with.
+
+Links
+
+Live demo: https://sitefirst-ai.pages.dev
+
+Source (demo, build scripts, deck): https://github.com/bobbiejoe0/sitefirst
+
+The production engine runs privately because it holds API keys and real business data; the repository README explains its architecture.
+
+Team
+
+Olarinre Blessing, solo, Nigeria.

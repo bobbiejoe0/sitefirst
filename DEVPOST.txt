@@ -27,7 +27,7 @@ The demo
 Bright Smile Dental Clinic, Akure is a fictional business made for this demo, so no real business is exposed. Its old website (sitefirst-ai.pages.dev/demo/before/) was checked by the real SiteFirst audit engine, which scored it 34/100 and found: no business data Google or ChatGPT can read, not set up for phones, too little text for AI assistants to quote, no search description, and calls that wait until the next working day. The real SiteFirst builder then wrote the new website (sitefirst-ai.pages.dev/demo/after/), including its llms.txt.
 
 Results so far
-SiteFirst has run in production every day since 24 December 2026: 1,243 businesses checked, 73 websites built, in the UK, New Zealand and Nigeria, with 17 owners emailed so far.
+SiteFirst has run in production every day since 24 December 2026: 1,243 businesses checked, 58 websites built and 15 AI receptionist demos made, in the UK, New Zealand and Nigeria, with 17 owners emailed so far.
 
 How I built it
 Python pipeline on a small DigitalOcean server, run by systemd timers. PostgreSQL (Supabase) for state. Google Places API for discovery. Groq LLMs for writing copy and reading replies. Cloudflare Pages for hosting every preview. An HTTPS email relay on Vercel, because the server blocks SMTP ports. Companies House API to check UK businesses are registered. A phone dashboard on Cloudflare Pages.

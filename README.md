@@ -56,7 +56,7 @@ Email: HTTPS relay on Vercel (SMTP ports are blocked) · Oversight: phone dashbo
 
 ## Results (production, since 24 Dec 2026)
 
-1,243 businesses checked · 73 websites built · UK, New Zealand, Nigeria · 17 owners emailed so far.
+1,243 businesses checked · 58 websites built (plus 15 AI receptionist demos) · UK, New Zealand, Nigeria · 17 owners emailed so far.
 
 ## Tech
 

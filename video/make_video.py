@@ -9,7 +9,7 @@ VOICE = "en-NG-AbeoNeural"
 
 SEGMENTS = [
     ("home", "/", "SiteFirst is an AI agent that builds small businesses a better website, before anyone asks. "
-     "It has run every day since the twenty fourth of December: over twelve hundred businesses checked, and seventy three websites built, "
+     "It has run every day since the twenty fourth of December: over twelve hundred businesses checked, and fifty eight websites built, "
      "in the UK, New Zealand and Nigeria.", [("wait", 2500), ("scroll", 300)]),
     ("how", "/#how", "Every day it finds local businesses on Google Places, checks their websites, builds a better one from their own facts and reviews, "
      "publishes a preview, emails the owner, and reads the replies.", [("scroll", 250), ("wait", 1500), ("scroll", 250)]),

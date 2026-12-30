@@ -124,7 +124,7 @@ const THEME = {
   pres.addSection({ title: "Results" });
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
   s.addText("Running in production since 24 December 2026", { placeholder: "title" });
-  const stats = [["1,243", "businesses checked"], ["73", "websites built"], ["3", "countries: UK, NZ, Nigeria"], ["17", "owners emailed so far"]];
+  const stats = [["1,243", "businesses checked"], ["58", "websites built"], ["3", "countries: UK, NZ, Nigeria"], ["17", "owners emailed so far"]];
   stats.forEach(([n, l], i) => {
     const x = 0.5 + i * 2.3;
     card(s, x, 1.4, 2.1, 2.2);
@@ -132,7 +132,7 @@ const THEME = {
     s.addText(l, { x: x + 0.15, y: 2.65, w: 1.8, h: 0.8, fontSize: 14, color: C.accent5, isTextBox: true, margin: 0, valign: "top" });
   });
   s.addText("One developer, one 512 MB server, one daily run. Each step has a time limit, so a single slow website never stops the run.", { x: 0.5, y: 3.95, w: 9, h: 0.8, fontSize: 15, color: C.text1, isTextBox: true, margin: 0 });
-  s.addNotes("These numbers come straight from the production database. Since the 24th of December it has checked over twelve hundred businesses and built 73 websites across three countries.");
+  s.addNotes("These numbers come straight from the production database. Since the 24th of December it has checked over twelve hundred businesses and built 58 websites, plus 15 AI receptionist demos, across three countries.");
 
   // 7 Architecture
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
