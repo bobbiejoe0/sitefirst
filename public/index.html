@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiteFirst: AI that builds small businesses a better website first</title>
+<meta name="description" content="SiteFirst is an AI agent that finds local businesses with no website or a weak one, audits them, builds each a fixed website and offers it to the owner.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Arial' font-weight='700' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#14201d;--mute:#5b6b66;--line:#e3e8e5;--brand:#0f766e;--brand2:#14b8a6;--warn:#b45309;--bad:#b91c1c;--good:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1211;--card:#121b19;--ink:#e8efec;--mute:#9aaba6;--line:#22302d;--brand:#2dd4bf;--brand2:#5eead4;--warn:#f59e0b;--bad:#f87171;--good:#4ade80}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:18px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--brand);color:#fff;font-style:normal}
+nav a{margin-left:18px;color:var(--mute);text-decoration:none;font-weight:500;font-size:15px}
+.hero{padding:64px 0 40px}
+.tag{display:inline-block;padding:4px 12px;border-radius:99px;background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);font-weight:600;font-size:13px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:16px 0 18px;letter-spacing:-.02em}
+.lead{font-size:19px;color:var(--mute);max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:36px 0 8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat b{display:block;font-size:30px;line-height:1.1;color:var(--brand)}
+.stat span{color:var(--mute);font-size:14px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:28px;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 28px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step h3{margin:0 0 6px;font-size:17px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px}
+.step p{margin:0;color:var(--mute);font-size:15px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.case .top{padding:16px 18px;border-bottom:1px solid var(--line)}
+.case .top b{display:block}
+.case .top small{color:var(--mute)}
+.score{float:right;font-weight:800;font-size:14px;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.case ul{margin:0;padding:14px 18px 6px 34px;color:var(--ink);font-size:14.5px;flex:1}
+.case li{margin-bottom:8px}
+.case li::marker{color:var(--bad)}
+.case a.btn{margin:8px 18px 18px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;font-size:15px;text-align:center}
+.btn.ghost{background:transparent;color:var(--brand);border:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.box h3{margin:0 0 10px;font-size:18px}
+.box ul{margin:0;padding-left:20px;color:var(--mute)}
+.box li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.nobuild{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.nobuild a{display:block;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);font-size:14.5px}
+.nobuild a small{display:block;color:var(--mute)}
+footer{padding:36px 0 60px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}.steps,.cases{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.nobuild{grid-template-columns:1fr 1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><i>S</i>SiteFirst</div>
+  <nav><a href="#how">How it works</a><a href="#examples">Demo</a><a href="#tech">Tech</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="tag">Future of Work · AI agent</span>
+    <h1>An AI agent that builds a small business a better website, before anyone asks.</h1>
+    <p class="lead">Most local businesses live on Google Maps reviews, a phone number and a social page. SiteFirst finds them, checks what is broken, builds each one a website that fixes it, and offers it to the owner. The developer sees every email on a phone dashboard and can stop any of them.</p>
+    <div class="stats">
+      <div class="stat"><b>1,243</b><span>businesses checked</span></div>
+      <div class="stat"><b>73</b><span>websites built</span></div>
+      <div class="stat"><b>3</b><span>countries: UK, New Zealand, Nigeria</span></div>
+      <div class="stat"><b>Daily</b><span>runs by itself since 24 Dec 2026</span></div>
+    </div>
+  </div>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <p class="sub">One run a day, on a small 512 MB Linux server. Every step is logged and has a time limit, so one bad website never stops the run.</p>
+    <div class="steps">
+      <div class="step"><h3>Find</h3><p>Searches Google Places for local businesses by niche and city (dentists, clinics, salons, restaurants, trades), with rating and review filters.</p></div>
+      <div class="step"><h3>Audit</h3><p>Checks each website like a customer and an AI assistant would: HTTPS, mobile, tap to call, booking, search description, LocalBusiness data, outdated content.</p></div>
+      <div class="step"><h3>Build</h3><p>Writes a one page site from the business's own facts and reviews (an LLM writes copy, never invents prices), with JSON-LD and an llms.txt so Google and ChatGPT can read it.</p></div>
+      <div class="step"><h3>Publish</h3><p>Deploys every site to Cloudflare Pages as a private preview at its own link, with a demo chat assistant showing how an AI receptionist would help.</p></div>
+      <div class="step"><h3>Reach out</h3><p>Writes a short, personal email: what we noticed, how the new site fixes it, the link and a fair local price. Every email can be reviewed and skipped from a phone dashboard; opt out in every email.</p></div>
+      <div class="step"><h3>Follow up</h3><p>Reads replies with an LLM, flags interested owners, offers meeting times, and never emails again when someone says no.</p></div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <h2>Demo: one business, start to finish</h2>
+    <p class="sub">Bright Smile Dental Clinic, Akure is a fictional business made for this demo, so no real business is exposed. Its old website was checked by the real SiteFirst audit engine, and the new website was written by the real SiteFirst builder.</p>
+    <div class="grid2">
+      <div class="box"><h3>Before: the old website</h3><p class="sub" style="margin:0 0 14px">Typical of what SiteFirst finds every day.</p><a class="btn ghost" href="/demo/before/" target="_blank" rel="noopener">Open the old site</a></div>
+      <div class="box"><h3>After: the website SiteFirst built</h3><p class="sub" style="margin:0 0 14px">Mobile first, tap to call, booking, LocalBusiness data and llms.txt.</p><a class="btn" href="/demo/after/" target="_blank" rel="noopener">Open the new site</a></div>
+    </div>
+    <div class="box" style="margin-top:16px"><h3>What the audit found <span class="score" id="dscore" style="float:none;margin-left:8px">34/100</span></h3><ul id="dfind"><li><b>Your site has no business details that Google and ChatGPT can read directly (no LocalBusiness data), so they cannot confirm your hours, address or phone.</b> SiteFirst fix: structured business details.</li><li><b>Your site is not set up for phones, so text and buttons look tiny on a mobile.</b> SiteFirst fix: a mobile first layout.</li><li><b>Your homepage has very little text, so AI assistants have little to quote when someone asks for a dentist in Akure.</b> SiteFirst fix: a page that explains your services in plain words.</li><li><b>Your site has no search description, so Google writes its own snippet for you.</b> SiteFirst fix: a written search description.</li><li><b>Outside your opening hours, calls and messages wait until the next working day.</b> SiteFirst fix: a chat assistant that answers common questions at any hour.</li></ul></div>
+  </section>
+
+  <section id="why">
+    <h2>Why it matters</h2>
+    <div class="grid2">
+      <div class="box"><h3>For small businesses</h3><ul>
+        <li>They see their own finished website before paying anything</li>
+        <li>Fixes the things that lose customers: no tap to call, no booking, not secure</li>
+        <li>Ready for AI search: assistants can read their hours, services and reviews</li>
+        <li>Local prices (₦75,000 in Nigeria, £79 in the UK)</li>
+      </ul></div>
+      <div class="box"><h3>For the future of work</h3><ul>
+        <li>One developer does the research, design and outreach of a whole agency</li>
+        <li>AI does the repetitive work; a person watches every message and can stop it</li>
+        <li>Facts only: copy comes from the business's own listing and reviews</li>
+        <li>Follows email law per country (opt out in every email, no US sends without a postal address)</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="tech">
+    <h2>Tech</h2>
+    <p class="sub">Built and run by one developer.</p>
+    <div class="chips">
+      <span>Python</span><span>PostgreSQL (Supabase)</span><span>Google Places API</span><span>Groq LLMs</span><span>JSON-LD + llms.txt</span><span>Cloudflare Pages</span><span>DigitalOcean (systemd timers)</span><span>Vercel email relay</span><span>IMAP reply reading</span><span>Companies House API (UK)</span>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">SiteFirst by Olarinre Blessing · Nigeria · Built for Beyond Tomorrow Summit, Chapter 02 (Future of Work track). Example sites are previews, hidden from search engines.</div></footer>
+</body>
+</html>

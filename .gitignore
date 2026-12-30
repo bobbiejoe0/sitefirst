@@ -1,0 +1,8 @@
+node_modules/
+work/
+zip/
+*.zip
+video/*.mp4
+video/f*.jpg
+deck/*.pdf
+.wrangler/
